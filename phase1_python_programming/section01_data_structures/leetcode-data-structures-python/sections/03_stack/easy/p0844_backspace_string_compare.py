@@ -3,4 +3,13 @@
 
 class Solution:
     def backspaceCompare(self, s: str, t: str) -> bool:
-        raise NotImplementedError
+        def process(s: str) -> list:
+            stack = []
+            for char in s:
+                if stack and char == "#":
+                    stack.pop()
+                elif char != "#":
+                    stack.append(char)
+            return stack
+
+        return process(s) == process(t)
