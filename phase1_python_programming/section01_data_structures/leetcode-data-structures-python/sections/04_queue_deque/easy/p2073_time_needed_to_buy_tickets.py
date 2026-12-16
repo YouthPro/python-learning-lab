@@ -3,4 +3,13 @@
 
 class Solution:
     def timeRequiredToBuy(self, tickets: list[int], k: int) -> int:
-        raise NotImplementedError
+        time = tickets[k]
+        total = 0
+
+        for i, num in enumerate(tickets):
+            if i <= k:
+                total += min(num, time)
+            else:
+                total += min(num, time - 1)
+
+        return total
