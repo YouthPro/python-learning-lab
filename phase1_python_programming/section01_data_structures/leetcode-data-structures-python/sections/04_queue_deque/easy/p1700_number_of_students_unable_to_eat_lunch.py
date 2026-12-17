@@ -3,14 +3,11 @@
 
 class Solution:
     def countStudents(self, students: list[int], sandwiches: list[int]) -> int:
-        nsque = sum(students)
-        nroun = len(students) - nsque
-        for sand in sandwiches:
-            if sand and nsque:
-                nsque -= 1
-            elif not sand and nroun:
-                nroun -= 1
-            else:
-                break
+        count = [students.count(0), students.count(1)]
 
-        return nsque + nroun
+        for sand in sandwiches:
+            if not count[sand]:
+                break
+            count[sand] -= 1
+
+        return sum(count)

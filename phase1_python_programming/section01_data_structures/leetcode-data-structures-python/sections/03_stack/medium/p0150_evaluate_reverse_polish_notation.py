@@ -3,8 +3,7 @@
 
 class Solution:
     def evalRPN(self, tokens: list[str]) -> int:
-        if not tokens:
-            return 0
+
         stack = []
         for s in tokens:
             if s in "+-*/":

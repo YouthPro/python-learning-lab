@@ -3,10 +3,14 @@
 
 class FrontMiddleBackQueue:
     def __init__(self) -> None:
-        raise NotImplementedError
+        self.head = 0
+        self.tail = 0
+        self.count = 0
+        self.que =[0]
 
     def pushFront(self, val: int) -> None:
-        raise NotImplementedError
+        if self.head:
+            
 
     def pushMiddle(self, val: int) -> None:
         raise NotImplementedError

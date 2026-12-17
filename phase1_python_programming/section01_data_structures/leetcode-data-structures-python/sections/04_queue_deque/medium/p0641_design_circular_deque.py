@@ -3,28 +3,58 @@
 
 class MyCircularDeque:
     def __init__(self, k: int) -> None:
-        raise NotImplementedError
+        self.size = k
+        self.que = [0] * k
+        self.head = 0
+        self.count = 0
 
     def insertFront(self, value: int) -> bool:
-        raise NotImplementedError
+        if self.isFull():
+            return False
+
+        self.head = (self.head - 1) % self.size
+        self.que[self.head] = value
+        self.count += 1
+        return True
 
     def insertLast(self, value: int) -> bool:
-        raise NotImplementedError
+        if self.isFull():
+            return False
+
+        tail = (self.head + self.count) % self.size
+        self.que[tail] = value
+        self.count += 1
+        return True
 
     def deleteFront(self) -> bool:
-        raise NotImplementedError
+        if self.isEmpty():
+            return False
+
+        self.head = (self.head + 1) % self.size
+        self.count -= 1
+        return True
 
     def deleteLast(self) -> bool:
-        raise NotImplementedError
+        if self.isEmpty():
+            return False
+
+        self.count -= 1
+        return True
 
     def getFront(self) -> int:
-        raise NotImplementedError
+        if self.isEmpty():
+            return -1
+
+        return self.que[self.head]
 
     def getRear(self) -> int:
-        raise NotImplementedError
+        if self.isEmpty():
+            return -1
+
+        return self.que[(self.head + self.count - 1) % self.size]
 
     def isEmpty(self) -> bool:
-        raise NotImplementedError
+        return not self.count
 
     def isFull(self) -> bool:
-        raise NotImplementedError
+        return self.count == self.size

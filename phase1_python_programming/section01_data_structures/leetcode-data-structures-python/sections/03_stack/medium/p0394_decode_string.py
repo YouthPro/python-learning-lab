@@ -13,9 +13,10 @@ class Solution:
                     temp.append(stack.pop())
                 stack.pop()
                 string = "".join(reversed(temp))
+
+
                 num = 0
                 base = 1
-
                 while stack and stack[-1].isdigit():
                     num += int(stack.pop()) * base
                     base *= 10

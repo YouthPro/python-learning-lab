@@ -3,22 +3,42 @@
 
 class MyCircularQueue:
     def __init__(self, k: int) -> None:
-        raise NotImplementedError
+        self.size = k
+        self.que = [0] * k
+        self.head = 0
+        self.count = 0
 
     def enQueue(self, value: int) -> bool:
-        raise NotImplementedError
+        if self.isFull():
+            return False
+
+        tail = (self.head + self.count) % self.size
+        self.que[tail] = value
+        self.count += 1
+        return True
 
     def deQueue(self) -> bool:
-        raise NotImplementedError
+        if self.isEmpty():
+            return False
+
+        self.head = (self.head + 1) % self.size
+        self.count -= 1
+        return True
 
     def Front(self) -> int:
-        raise NotImplementedError
+        if self.isEmpty():
+            return -1
+
+        return self.que[self.head]
 
     def Rear(self) -> int:
-        raise NotImplementedError
+        if self.isEmpty():
+            return -1
+
+        return self.que[(self.head + self.count - 1) % self.size]
 
     def isEmpty(self) -> bool:
-        raise NotImplementedError
+        return self.count == 0
 
     def isFull(self) -> bool:
-        raise NotImplementedError
+        return self.count == self.size

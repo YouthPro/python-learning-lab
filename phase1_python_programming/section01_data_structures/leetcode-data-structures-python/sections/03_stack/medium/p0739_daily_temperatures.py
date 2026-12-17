@@ -10,7 +10,6 @@ class Solution:
                 ans.append(0)
             elif day[1] < stack[-1][1]:
                 ans.append(1)
-
             else:
                 while stack and day[1] >= stack[-1][1]:
                     stack.pop()
